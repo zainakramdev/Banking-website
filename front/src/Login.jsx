@@ -14,7 +14,8 @@ function Login() {
       .post("http://localhost:8000/", { email, password })
       .then((result) => {
         if (result.data.status === "success") {
-          localStorage.setItem("userEmail", email);
+          localStorage.setItem("token", result.data.token);
+          localStorage.setItem("userEmail", result.data.user.email);
           navigate("/home");
         }
       })

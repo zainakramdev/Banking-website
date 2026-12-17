@@ -5,6 +5,7 @@ function Sidebar({ userData }) {
   const navigate = useNavigate();
 
   const handleLogout = () => {
+    localStorage.removeItem("token");
     localStorage.removeItem("userEmail");
     navigate("/");
   };
