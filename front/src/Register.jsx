@@ -24,9 +24,13 @@ function Register() {
         address,
       })
       .then((result) => {
+        localStorage.setItem("token", result.data.token);
+        localStorage.setItem("userEmail", result.data.user.email);
         navigate("/home");
       })
-      .catch((err) => console.log(err));
+      .catch((err) => {
+        alert(err.response?.data?.message || "Registration failed");
+      });
   };
 
   return (
